@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <title>Registration form</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <style>
+    h2 {
+      text-align: center;
+      font-family: cursive;
+    }
+
+    p {
+      color: red;
+    }
+
+    #star {
+      color: red;
+    }
+
+    #studentimage {
+      max-width: 100px;
+      max-height: 100px;
+      
+    }
+
+    #demo {
+      font-family: cursive;
+      border: 1px solid black;
+      padding: 10px;
+      text-align: center;
+
+
+    }
+
+    #captchaanswer {
+      font-family: cursive;
+      border: 1px solid black;
+      margin-top: 15px;
+      font-size: 2rem;
+      text-align: center;
+    }
+  </style>
+
+</head>
+
+<body>
+
+  <div class="container mt-3">
+    <h2>Student Registration Form</h2>
+    <form id="myForm" onsubmit="handleSubmit(event)">
+      <div class="mb-3 mt-3">
+        <!-- First Name -->
+        <div class="row">
+          <div class="col-5">
+            <label for="firstName">First Name :<span id="star"> * </span></label>
+            <input type="text" class="form-control" id="firstName" placeholder="Enter your first name" name="firstName"
+              onkeyup="validateFirstName()" />
+            <p id="fNameErrorText"></p>
+          </div>
+          <div class="col-1"></div>
+          <!-- Last Name -->
+          <div class="col-5">
+            <label for="lastName">Last Name :<span id="star"> * </span></label>
+            <input type="text" class="form-control" id="lastName" placeholder="Enter your last name" name="lastName"
+              onkeyup="validateLastName()" />
+            <p id="lNameErrorText"></p>
+          </div>
+        </div>
+      </div>
+      <!-- Email -->
+      <div class="mb-3 mt-3">
+        <div class="row">
+          <div class="col-5">
+            <label for="email">Email :<span id="star">*</span></label>
+            <input type="text" class="form-control" id="email" placeholder="Enter Your email" name="email"
+              onkeyup="validateEmail()" />
+            <p id="eErrorText"></p>
+          </div>
+          <!-- Phone number -->
+          <div class="col-1"></div>
+          <div class="col-5">
+            <label for="phoneNumber">Phone Number :<span id="star"> * </span></label>
+            <input type="text" class="form-control" id="phoneNumber" placeholder="Enter Your Phone Number"
+              name="phoneNumber" onkeyup="validatePhoneNumber()" />
+            <p id="pNumberErrorText"></p>
+          </div>
+        </div>
+      </div>
+      <!-- Date of birth -->
+      <div class="row">
+        <div class="col-5">
+          <span>Date of Birth :</span><span id="star"> * </span>
+          <diV>
+            <label for="month">Month : </label>
+            <select id="month" name="month" onchange="onChangeMonth()"></select>
+            <label for="day">Day :</label>
+            <select id="day" name="day"></select>
+            <label for="year"> Year :</label>
+            <select id="year" name="year"></select>
+            <button onclick="calculateAge(event)" type="button" class="btn"> Age till Today : </button><span
+              id="agecalculation" name="agecalculation"></span>
+            <p id="aErrorText"></p>
+          </diV>
+        </div>
+
+        <!-- Qualification -->
+        <div class="col-1"></div>
+        <div class="col-5">
+          <div class="mb-3 mt-3">
+            <label for="qualification">Qualification : <span id="star"> * </span></label>
+            <select id="qualification" name="qualification" onchange="validateQualification()">
+              <option value="" selected disabled>select Qualification</option>
+              <option value="10th">10th</option>
+              <option value="Inter">Inter</option>
+              <option value="Degree">Degree</option>
+              <option value="Btech">B Tech</option>
+              <option value="Mtech">M Tech</option>
+            </select>
+            <p id="qualErrorText"></p>
+          </div>
+        </div>
+      </div>
+      <!-- Gender -->
+      <div class="row">
+        <div class="col-5">
+          <div class="mb-3 mt-3">
+            <span>Gender : </span><span id="star"> * </span>
+            <input type="radio" class="form-check-input ms-3" id="male" name="gender" value="male"
+              onchange="validateGender()">
+            <label class="form-check-label " for="male">Male</label>
+            <input type="radio" class="form-check-input ms-3" id="female" name="gender" value="female"
+              onchange="validateGender()">
+            <label class="form-check-label " for="female">Female</label>
+            <input type="radio" class="form-check-input ms-3" id="other" name="gender" value="other"
+              onchange="validateGender()">
+            <label class="form-check-label " for="other">Other</label>
+            <p id="genErrorText"></p>
+          </div>
+        </div>
+        <!-- Language -->
+        <div class="col-1"></div>
+        <div class="col-5">
+          <div class="mb-3 mt-3">
+            <span>Language :</span><span id="star"> * </span>
+            <input type="checkbox" class="form-check-input ms-3" id="telugu" name="language" value="Telugu"
+              onchange="validateLanguage()" />
+            <label for="telugu"> Telugu</label>
+            <input type="checkbox" class="form-check-input ms-3" id="hindi" name="language" value="Hindi"
+              onchange="validateLanguage()" />
+            <label for="hindi"> Hindi</label>
+            <input type="checkbox" class="form-check-input ms-3" id="english" name="language" value="English"
+              onchange="validateLanguage()" />
+            <label for="english"> English</label>
+            <p id="lanErrorText"></p>
+          </div>
+        </div>
+      </div>
+      <!-- Photo -->
+      <div class="mb-3 mt-3">
+        <label for="photo">Photo : <span id="star"> * </span></label>
+        <input type="file" name="photo" id="photo" accept=".png, .jpg" onchange="validatephoto(event)" />
+        <img id="studentimage" /><br />
+        <p id="imageerror"></p>
+
+      </div>
+
+      <div class="mb-3 mt-3">
+        <!-- captcha -->
+        <div class="row">
+          <div class="col-2">
+            <h4>Captcha : </h4>
+            <h1 id="demo"></h1>
+          </div>
+
+          <div class="col-2">
+            <label for="captcha">Captcha Answer :<span id="star"> * </span></label>
+            <input type="text" class="form-control" id="captchaanswer" placeholder="Captcha" name="captchaanswer"
+              onkeyup="validateCaptcha()" />
+          </div>
+        </div>
+      </div>
+
+      <p id="capErrorText"></p>
+      <div class="mb-3 mt-3">
+        <input type="submit" value="Submit" />
+      </div>
+    </form>
+    <br><br>
+  </div>
+  <!-- Student details table -->
+  <div class="container mt-3">
+    <h3>Registration Details</h3>
+    <table class="table table-bordered" id="formData">
+      <thead>
+        <tr class="table-primary">
+          <th>S.No</th>
+          <th>Full Name</th>
+          <th>E-mail</th>
+          <th>Age</th>
+          <th>P-no</th>
+          <th>Qualification</th>
+          <th>Gender</th>
+          <th>Language</th>
+          <th>Image</th>
+
+        </tr>
+      </thead>
+      <tbody id="formDataBody"></tbody>
+    </table>
+  </div>
+  <script>
+
+    //for captcha
+    let additionno1 = Math.floor(Math.random() * 11);
+    let additionno2 = Math.floor(Math.random() * 11);
+    document.getElementById("demo").innerText = (additionno1 + " + " + additionno2);
+    additioncaptcha = additionno1 + additionno2;
+
+
+
+    //for days list
+    var daysPerMonth = 31;
+    function prepareDaysOfMonth() {
+      let daysHtml = '<option value="" disabled selected>Day</option>';
+      for (let day = 1; day <= daysPerMonth; day++) {
+        daysHtml += "<option value=" + day + ">" + day + "</option>";
+      }
+      document.getElementById("day").innerHTML = daysHtml;
+    }
+    //months list
+    prepareDaysOfMonth();
+    function prepareMonthsOfYear() {
+      let monthsHtml = '<option value="" disabled selected>Month</option>';
+      for (let month = 1; month <= 12; month++) {
+        monthsHtml += "<option value=" + month + ">" + month + "</option>";
+      }
+      document.getElementById("month").innerHTML = monthsHtml;
+    }
+    prepareMonthsOfYear();
+    //for february month
+    function onChangeMonth() {
+      const monthValue = parseInt(document.getElementById("month").value);
+      const monthWithThirtyDays = [4, 6, 9, 11];
+      if (monthValue == 2) {
+        // If it's february
+        daysPerMonth = 28;
+      } else if (monthWithThirtyDays.includes(monthValue)) {
+        daysPerMonth = 30;
+      } else {
+        daysPerMonth = 31;
+      }
+      prepareDaysOfMonth();
+    }
+    //years list
+    function prepareYear() {
+      let yearsHtml = '<option value="" disabled selected>Year</option>';
+      for (let year = 2000; year <= 2025; year++) {
+        yearsHtml += "<option value=" + year + ">" + year + "</option>";
+      }
+      document.getElementById("year").innerHTML = yearsHtml;
+    }
+    prepareYear();
+
+    const students = [];
+    function handleSubmit(event) {
+      event.preventDefault();
+      //First name validations
+      const firstName = document.getElementById("firstName").value;
+      validateFirstName();
+      //Last Name Validations
+      const lastName = document.getElementById("lastName").value;
+      validateLastName();
+      //Email Validations
+      const email = document.getElementById("email").value;
+      validateEmail();
+      //date of birth validations
+      const day = document.getElementById("day").value;
+      const month = document.getElementById("month").value;
+      const year = document.getElementById("year").value;
+      calculateAge();
+      const currentage = document.getElementById("agecalculation").innerText;
+      //phone number validation
+      const phoneNumber = document.getElementById("phoneNumber").value;
+      validatePhoneNumber();
+      //qulification validation
+      const qualification = document.getElementById("qualification").value;
+      validateQualification();
+      //gender validation
+      const genderElement = document.querySelector('input[name="gender"]:checked');
+      const gender = genderElement ? genderElement.value : "";
+      validateGender();
+      //language validation
+      const language = validateLanguage();
+      //validate photo
+      const photo = document.getElementById("photo").files;
+      validatephoto(event);
+      const captchaanswer = document.getElementById("captchaanswer").value;
+      validateCaptcha();
+      //data pushed to table
+      const student = { firstName, lastName, email, currentage, phoneNumber, qualification, gender, language: language.join(", "), photo: uploadedPhoto, };
+      students.push(student);
+      renderTableHtml();
+      event.target.reset();
+    }
+    // Render the table with user data
+    function renderTableHtml() {
+      const tableBody = document.getElementById("formDataBody");
+      let tableBodyData = "";
+
+      students.forEach((student, index) => {
+        tableBodyData +=
+          "<tr><td>" +
+          (index + 1) +
+          "</td><td>" +
+          student.firstName + " " + student.lastName +
+          "</td><td>" +
+          student.email +
+          "</td><td>" +
+          student.currentage +
+          "</td><td>" +
+          student.phoneNumber +
+          "</td><td>" +
+          student.qualification +
+          "</td><td>" +
+          student.gender +
+          "</td><td>" +
+          student.language +
+          "</td><td><img src='" + student.photo + "' style='width:50px; height:50px;'/></td>" +
+
+
+
+          "</td></tr>";
+      });
+
+      tableBody.innerHTML = tableBodyData;
+    }
+    //First Name Validations
+    function validateFirstName() {
+      const firstNameInput = document.getElementById("firstName");
+      const firstNameRegExp = /^[A-Za-z]+$/;
+      let firstNameErrorText = "";
+      if (firstNameInput.value.length == 0) {
+        firstNameErrorText = " Please enter your first name";
+      } else if (firstNameInput.value.length < 2) {
+        firstNameErrorText =
+          " Input not valid (minimum 2characters required)";
+      } else if (firstNameRegExp.test(firstNameInput.value)) {
+        firstNameErrorText = "";
+      } else {
+        firstNameErrorText = " Firstname should  be in alphabets";
+      }
+      document.getElementById("fNameErrorText").innerHTML =
+        firstNameErrorText;
+    }
+
+    //Last Name Validations
+    function validateLastName() {
+      const lastNameInput = document.getElementById("lastName");
+      const lastNameRegExp = /^[A-Za-z]+$/;
+      let lastNameErrorText = "";
+      if (lastNameInput.value.length == 0) {
+        lastNameErrorText = " Please enter your Last name";
+      } else if (lastNameInput.value.length < 2) {
+        lastNameErrorText =
+          "* Input not valid (minimum 2characters required)";
+      } else if (lastNameRegExp.test(lastNameInput.value)) {
+        lastNameErrorText = "";
+      } else {
+        lastNameErrorText = " Last Name should  be in alphabets";
+      }
+      document.getElementById("lNameErrorText").innerHTML =
+        lastNameErrorText;
+    }
+    //email
+    function validateEmail() {
+
+      const emailInput = document.getElementById("email");
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      let emailErrorText = "";
+      if (emailInput.value.length == 0) {
+        emailErrorText = "  Please enter email"
+      } else if (emailRegex.test(emailInput.value)) {
+        emailErrorText = "";
+      } else {
+        emailErrorText = " please enter valid e mail";
+      }
+      document.getElementById("eErrorText").innerHTML = emailErrorText;
+
+    }
+    //date of birth
+    function calculateAge() {
+
+      const day = parseInt(document.getElementById("day").value);
+      const month = parseInt(document.getElementById("month").value);
+      const year = parseInt(document.getElementById("year").value);
+      if (!day || !month || !year) {
+        document.getElementById("aErrorText").innerText = " Please select Date of Birth";
+        return;
+      }
+      let today = new Date();
+      let dateofbirth = new Date(year, month, day);
+      let age = today.getFullYear() - dateofbirth.getFullYear();
+      document.getElementById("agecalculation").innerText = age;
+      let dateinfo = "";
+      if (age < 18) {
+        dateinfo = " You are not eligible to apply for this job";
+      }
+      document.getElementById("aErrorText").innerHTML = dateinfo;
+    }
+    //phone number validation
+    function validatePhoneNumber() {
+      const phoneNumberInput = document.getElementById("phoneNumber");
+      const phoneNumberRegExp = /^[7-9]\d{9}$/;
+      let phoneNumberErrorText = "";
+      if (phoneNumberInput.value.length == 0) {
+        phoneNumberErrorText = " Please enter your phone Number";
+
+      } else if (phoneNumberRegExp.test(phoneNumberInput.value)) {
+        phoneNumberErrorText = "";
+      } else {
+        phoneNumberErrorText = "Please enter Valid Phone number";
+      }
+      document.getElementById("pNumberErrorText").innerHTML =
+        phoneNumberErrorText;
+    }
+
+    //qualification validation
+    function validateQualification() {
+      const qualification = document.getElementById("qualification");
+      let qualificationErrorText = "";
+      if (qualification.value == "") {
+        qualificationErrorText = "Please select qualification";
+      } else {
+        qualificationErrorText = "";
+      }
+      document.getElementById("qualErrorText").innerHTML = qualificationErrorText;
+    }
+    //gender validation
+    function validateGender() {
+      const gender = document.querySelector('input[name="gender"]:checked');
+      let genderErrorText = "";
+      if (gender) {
+        genderErrorText = "";
+      } else {
+        genderErrorText = "Please Select Gender";
+      }
+      document.getElementById("genErrorText").innerHTML = genderErrorText;
+    }
+    //Language validaion
+    function validateLanguage() {
+      const language = document.querySelectorAll('input[name="language"]:checked');
+      let languageErrorText = "";
+      if (language.length > 0) {
+        languageErrorText = "";
+      } else {
+        languageErrorText = "Please Select any Language";
+      }
+      document.getElementById("lanErrorText").innerHTML = languageErrorText;
+      return Array.from(language).map(l => l.value);
+    }
+    //photo validation
+
+
+    //photovalidation
+    var uploadedPhoto = "";
+    function validatephoto(event) {
+      const fileinput = document.getElementById("photo");
+      let imageErrorText = "";
+
+      if (fileinput.files.length === 0) {
+        imageErrorText = "Please select an Image";
+      } else {
+        imageErrorText = "";
+        const reader = new FileReader();
+        reader.onload = function (picture) {
+          uploadedPhoto = picture.target.result;
+          const output = document.getElementById("studentimage");
+          output.src = uploadedPhoto;
+        };
+        reader.readAsDataURL(fileinput.files[0]);
+      }
+      document.getElementById("imageerror").innerHTML = imageErrorText;
+    }
+    function validateCaptcha() {
+      const captchaInput = document.getElementById("captchaanswer").value;
+      let captchaErrorText = "";
+      if (captchaInput.length == 0) {
+        captchaErrorText = " Please enter your captcha";
+      } else if (parseInt(captchaInput) !== additioncaptcha) {
+        captchaErrorText = "Wrong captcha answer";
+      }
+      else {
+        captchaErrorText = "";
+      }
+      document.getElementById("capErrorText").innerHTML =
+        captchaErrorText;
+    }
+  </script>
+</body>
+
+</html>
